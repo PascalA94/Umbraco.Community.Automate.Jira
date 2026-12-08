@@ -49,6 +49,23 @@ public class FindContentByKeyActionSearchTests
             Calls.Add(call);
             return Task.FromResult(respond(call));
         }
+
+        // Newer 19 releases (seen from 19.0.0-rc4) add a trailing CancellationToken to the interface method. Both
+        // overloads stay so the stub implements ISearcher on the floor (19.0.0-rc1) and on the latest line.
+        public Task<SearchResult> SearchAsync(
+            string indexAlias,
+            string? query,
+            IEnumerable<Filter>? filters,
+            IEnumerable<Facet>? facets,
+            IEnumerable<Sorter>? sorters,
+            string? culture,
+            string? segment,
+            AccessContext? accessContext,
+            int skip,
+            int take,
+            int maxSuggestions,
+            CancellationToken cancellationToken) =>
+            SearchAsync(indexAlias, query, filters, facets, sorters, culture, segment, accessContext, skip, take, maxSuggestions);
     }
 
     private static SearchResult Hits(long total, IEnumerable<Guid> keys) =>
