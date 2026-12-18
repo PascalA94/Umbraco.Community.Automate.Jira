@@ -27,7 +27,7 @@ public class FindContentByKeyActionSearchTests
     /// <summary>One search call, as the action made it.</summary>
     private sealed record SearchCall(string IndexAlias, string? Query, IReadOnlyList<Filter> Filters, string? Culture, AccessContext? Access, int Skip, int Take);
 
-    // Hand-written: ISearcher has one method with eleven optional parameters, which makes Moq setups noisy.
+    // Hand-written: ISearcher has one method with twelve optional parameters, which makes Moq setups noisy.
     private sealed class RecordingSearcher(Func<SearchCall, SearchResult> respond) : ISearcher
     {
         public List<SearchCall> Calls { get; } = [];
@@ -43,29 +43,13 @@ public class FindContentByKeyActionSearchTests
             AccessContext? accessContext = null,
             int skip = 0,
             int take = 10,
-            int maxSuggestions = 0)
+            int maxSuggestions = 0,
+            CancellationToken cancellationToken = default)
         {
             var call = new SearchCall(indexAlias, query, filters?.ToList() ?? [], culture, accessContext, skip, take);
             Calls.Add(call);
             return Task.FromResult(respond(call));
         }
-
-        // Newer 19 releases (seen from 19.0.0-rc4) add a trailing CancellationToken to the interface method. Both
-        // overloads stay so the stub implements ISearcher on the floor (19.0.0-rc1) and on the latest line.
-        public Task<SearchResult> SearchAsync(
-            string indexAlias,
-            string? query,
-            IEnumerable<Filter>? filters,
-            IEnumerable<Facet>? facets,
-            IEnumerable<Sorter>? sorters,
-            string? culture,
-            string? segment,
-            AccessContext? accessContext,
-            int skip,
-            int take,
-            int maxSuggestions,
-            CancellationToken cancellationToken) =>
-            SearchAsync(indexAlias, query, filters, facets, sorters, culture, segment, accessContext, skip, take, maxSuggestions);
     }
 
     private static SearchResult Hits(long total, IEnumerable<Guid> keys) =>

@@ -4,6 +4,14 @@ Versions follow `<Umbraco major>.<minor>.<patch>`. One tag ships the 17 and 18 l
 
 ## Unreleased
 
+## 19.0.0
+
+First stable release of line 19, built and tested against Umbraco 19.0.0 and Umbraco Automate 19.0.0. Line 19 only; 17 and 18 are unchanged.
+
+- Floors are Umbraco CMS 19.0.0 and Automate 19.0.0 (`[19.0.0, 20.0.0)` for both), on .NET 11.
+- The Marketplace listing now includes line 19, and the "not yet verified" label is gone.
+- Find content by Jira key is tested against Umbraco Search on 19.0.0, and the credential isolation scan passes on Automate 19.0.0 with the same pinned consumers.
+
 ## 19.0.0-rc.2
 
 Second release candidate of the 19 line. Built against Umbraco 19.0.0-rc1, not yet verified on 19 stable.

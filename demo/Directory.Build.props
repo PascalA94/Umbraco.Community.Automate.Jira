@@ -29,11 +29,11 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(AutomateMajor)' == '19'">
-    <AutomateVersion>19.0.0-rc1</AutomateVersion>
-    <UmbracoCmsVersion>19.0.0-rc1</UmbracoCmsVersion>
-    <!-- Release candidates, the only 19 versions of Forms and its Automate integration on nuget.org at 2026-11-18. -->
-    <UmbracoFormsVersion>19.0.0-rc1</UmbracoFormsVersion>
-    <UmbracoFormsAutomateVersion>19.0.0-rc1</UmbracoFormsAutomateVersion>
+    <AutomateVersion>19.0.0</AutomateVersion>
+    <UmbracoCmsVersion>19.0.0</UmbracoCmsVersion>
+    <!-- Stable 19.0.0 of Forms and its Automate integration. -->
+    <UmbracoFormsVersion>19.0.0</UmbracoFormsVersion>
+    <UmbracoFormsAutomateVersion>19.0.0</UmbracoFormsAutomateVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(AutomateMajor)' == '18'">
     <AutomateVersion>18.5.1</AutomateVersion>

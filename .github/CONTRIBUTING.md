@@ -25,7 +25,7 @@ dotnet test Umbraco.Community.Automate.Jira.slnx -p:AutomateMajor=19
 
 The live Jira contract tests skip unless `JIRA_CONTRACT_SITE`, `JIRA_CONTRACT_EMAIL`, `JIRA_CONTRACT_TOKEN` and `JIRA_CONTRACT_PROJECT` (and `JIRA_CONTRACT_CLOUDID` for a scoped token) are set. Use a sandbox-only service account.
 
-Every PR runs the fast checks: every line at its floor and latest versions (19 floats `19.*-*` while only release candidates exist), the packed-README check, gitleaks, osv-scanner and docs-guard. The slow checks (live contract tests, SQL Server) are in the `release-checks` workflow, run by hand before a release.
+Every PR runs the fast checks: every line at its floor and latest versions, the packed-README check, gitleaks, osv-scanner and docs-guard. The slow checks (live contract tests, SQL Server) are in the `release-checks` workflow, run by hand before a release.
 
 Mark fake secrets in tests with `// gitleaks:allow` in the same commit.
 
@@ -56,9 +56,9 @@ Then add `./out` as a package source in the test site and install that exact ver
 1. Check the Umbraco CMS floors in `Directory.Build.props` against `gh api /repos/umbraco/Umbraco-CMS/security-advisories`. `scripts/vulnerable-check.sh` and osv-scanner do not see advisories that live only in that repository. Cut the release PR from a `release/<version>` branch. Add a `## <version>` heading line to `CHANGELOG.md`. Run `release-checks` on that branch (Actions → release-checks → Run workflow). Never dispatch it on a branch holding unreviewed outside code: its contract job has the sandbox token.
 2. Squash-merge, then tag the merge commit. Two tag groups:
    - `v18.<minor>.<patch>[-suffix]`, for example `v18.0.0-beta.1`, packs lines 17 and 18 with that minor, patch and suffix (`18.0.0-beta.1` and `17.0.0-beta.1`).
-   - `v19.<minor>.<patch>[-suffix]`, for example `v19.0.0-rc.1`, packs line 19 only.
+   - `v19.<minor>.<patch>[-suffix]`, for example `v19.0.0`, packs line 19 only.
    Any other major is rejected. `publish.yml` publishes after approval.
-3. `gh release create` for each line, and mark the 18 line's release as Latest. A 19 release candidate is `--prerelease` and never Latest.
+3. `gh release create` for each line, and mark the 18 line's release as Latest. Mark the newest stable line (19.x once it is out) as Latest; a `-rc`/`-beta` tag is `--prerelease`.
 
 ## Repository settings the release relies on (maintainer)
 

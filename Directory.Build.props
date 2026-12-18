@@ -22,16 +22,15 @@
     <IntegrationTestSdkVersion>18.10.1</IntegrationTestSdkVersion>
     <IntegrationMessagePackVersion>3.1.11</IntegrationMessagePackVersion>
   </PropertyGroup>
-  <!-- Release candidate line: Umbraco names its prerelease 19.0.0-rc1. Move the floors to 19.0.0 at stable. -->
   <PropertyGroup Condition="'$(AutomateMajor)' == '19'">
-    <AutomateVersion>19.0.0-rc1</AutomateVersion>
-    <AutomateRange>[19.0.0-rc1, 20.0.0)</AutomateRange>
-    <UmbracoCmsVersion>19.0.0-rc1</UmbracoCmsVersion>
-    <UmbracoCmsRange>[19.0.0-rc1, 20.0.0)</UmbracoCmsRange>
-    <!-- CMS 19.0.0-rc1 depends on Markdig 1.5.1, the same as 18. -->
+    <AutomateVersion>19.0.0</AutomateVersion>
+    <AutomateRange>[19.0.0, 20.0.0)</AutomateRange>
+    <UmbracoCmsVersion>19.0.0</UmbracoCmsVersion>
+    <UmbracoCmsRange>[19.0.0, 20.0.0)</UmbracoCmsRange>
+    <!-- CMS 19.0.0 depends on Markdig 1.5.1, the same as 18. -->
     <MarkdigRange>[1.5.1, 2.0.0)</MarkdigRange>
-    <!-- Umbraco.Cms.Tests.Integration 19.0.0-rc1 needs Test.Sdk 18.11.0 or later (NU1605) and MessagePack 3.1.12. -->
-    <IntegrationTestSdkVersion>18.11.0</IntegrationTestSdkVersion>
+    <!-- Umbraco.Cms.Tests.Integration 19.0.0 needs Test.Sdk 18.11.1 or later (NU1605) and MessagePack 3.1.12. -->
+    <IntegrationTestSdkVersion>18.11.1</IntegrationTestSdkVersion>
     <IntegrationMessagePackVersion>3.1.12</IntegrationMessagePackVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(AutomateMajor)' == '17'">
@@ -60,11 +59,6 @@
   <PropertyGroup Condition="'$(AutomateFloat)' == 'true'">
     <AutomateVersionSpec>$(AutomateMajor).*</AutomateVersionSpec>
     <UmbracoCmsVersionSpec>$(AutomateMajor).*</UmbracoCmsVersionSpec>
-  </PropertyGroup>
-  <!-- 19.* matches no prerelease (NU1102 while only 19.0.0-rc1 exists), so the 19 line floats 19.*-*. Remove at 19.0.0 stable. -->
-  <PropertyGroup Condition="'$(AutomateFloat)' == 'true' and '$(AutomateMajor)' == '19'">
-    <AutomateVersionSpec>$(AutomateMajor).*-*</AutomateVersionSpec>
-    <UmbracoCmsVersionSpec>$(AutomateMajor).*-*</UmbracoCmsVersionSpec>
   </PropertyGroup>
 
   <!-- Version: <line>.<minor>.<patch>; pre-releases pass -p:VersionSuffix=beta.1 -->
@@ -99,8 +93,6 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageIcon>logo-128.png</PackageIcon>
     <PackageTags>umbraco umbraco-marketplace umbracopackage umbraco-automate automate jira atlassian</PackageTags>
-    <!-- The Marketplace does not list prerelease-only packages, so the 19 release candidate carries no Marketplace tag. Restore it at 19.0.0 stable. -->
-    <PackageTags Condition="'$(AutomateMajor)' == '19'">$(PackageTags.Replace('umbraco-marketplace ', ''))</PackageTags>
     <NeutralLanguage>en-GB</NeutralLanguage>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <ImplicitUsings>enable</ImplicitUsings>

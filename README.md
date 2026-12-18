@@ -8,15 +8,15 @@ Create Jira issues, add comments and move issues between statuses from [Umbraco 
 
 A community package, not made or supported by Umbraco HQ. It is not affiliated with, endorsed by or sponsored by Atlassian. "Jira" is a trademark of Atlassian.
 
-**Requires** Umbraco CMS 17.8.2+ with Umbraco Automate 17.5.1+, or Umbraco CMS 18.3.2+ with Umbraco Automate 18.5.1+, or Umbraco CMS 19 with Umbraco Automate 19 (release candidate, on .NET 11). Jira Cloud only (not Data Center). The 17 and 18 floors are the CMS releases that fix GHSA-348f-9mg8-rhv4; after upgrading from an earlier patch, rebuild the Members index (Settings, Examine Management).
+**Requires** Umbraco CMS 17.8.2+ with Umbraco Automate 17.5.1+, or Umbraco CMS 18.3.2+ with Umbraco Automate 18.5.1+, or Umbraco CMS 19 with Umbraco Automate 19 (on .NET 11). Jira Cloud only (not Data Center). The 17 and 18 floors are the CMS releases that fix GHSA-348f-9mg8-rhv4; after upgrading from an earlier patch, rebuild the Members index (Settings, Examine Management).
 
-The 19 line is a release candidate: Built against Umbraco 19.0.0-rc1, not yet verified on 19 stable. After upgrading a site to Umbraco 19, rebuild the Umbraco Search indexes, or Find content by Jira key finds nothing.
+After upgrading a site to Umbraco 19, rebuild the Umbraco Search indexes, or Find content by Jira key finds nothing.
 
 ## Quick start
 
 About 15 minutes if you have used Automate before. Each step links to the full section.
 
-1. **Install** the line that matches your site: `dotnet add package Umbraco.Community.Automate.Jira --version 18.*` (or `17.*` on Umbraco 17, or the release candidate `19.0.0-rc.*` on Umbraco 19). See [Install](#install).
+1. **Install** the line that matches your site: `dotnet add package Umbraco.Community.Automate.Jira --version 18.*` (or `17.*` on Umbraco 17, or `19.*` on Umbraco 19). See [Install](#install).
 2. **Make a Jira token.** Use a service account that is not a Jira admin, and create a scoped API token with `read:jira-work`, `write:jira-work` and `read:jira-user` that expires in 90 days or less. See [Service account requirements](#service-account-requirements).
 3. **Store it in configuration** under a credential name such as `agency`, as environment variables or secrets, never in a committed `appsettings.json`:
    ```
@@ -73,17 +73,17 @@ Pick the package line that matches your Umbraco major. One codebase builds all t
 
 | Package version | Umbraco Automate | Umbraco CMS |
 |---|---|---|
-| `19.x` (release candidate) | `[19.0.0-rc1, 20.0.0)` | `[19.0.0-rc1, 20.0.0)` |
+| `19.x` | `[19.0.0, 20.0.0)` | `[19.0.0, 20.0.0)` |
 | `18.x` | `[18.5.1, 19.0.0)` | `[18.3.2, 19.0.0)` |
 | `17.x` | `[17.5.1, 18.0.0)` | `[17.8.2, 18.0.0)` |
 
 ```bash
-dotnet add package Umbraco.Community.Automate.Jira --version 19.0.0-rc.*   # Umbraco 19 (release candidate)
+dotnet add package Umbraco.Community.Automate.Jira --version 19.*   # Umbraco 19
 dotnet add package Umbraco.Community.Automate.Jira --version 18.*   # Umbraco 18
 dotnet add package Umbraco.Community.Automate.Jira --version 17.*   # Umbraco 17
 ```
 
-A release candidate is a prerelease, so name its version as above: a plain install without `--version` picks the newest stable line instead. Built against Umbraco 19.0.0-rc1, not yet verified on 19 stable.
+A plain install without `--version` picks the newest stable line, so name the version as above to stay on your Umbraco major.
 
 The package registers itself through a composer. There is nothing to add to `Program.cs`.
 

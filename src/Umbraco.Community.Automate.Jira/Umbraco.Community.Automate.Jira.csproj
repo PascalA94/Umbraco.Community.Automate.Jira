@@ -4,7 +4,6 @@
     <Title>Umbraco Automate connector for Jira</Title>
     <Description>Jira Cloud for Umbraco Automate: create issues, add comments, move issues and start automations from signed Jira webhooks. Credentials stay in configuration, never in automations.</Description>
     <!-- RC label on the 19 pack only; the 17 and 18 descriptions stay as they are. Drop it at 19.0.0 stable. -->
-    <Description Condition="'$(AutomateMajor)' == '19'">$(Description) Built against Umbraco 19.0.0-rc1, not yet verified on 19 stable.</Description>
     <PackageReadmeFile>docs\README.md</PackageReadmeFile>
     <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
     <StaticWebAssetBasePath>App_Plugins/UmbracoCommunityAutomateJira</StaticWebAssetBasePath>
@@ -47,6 +46,8 @@
     <PackageReference Include="MessagePack" PrivateAssets="all" />
     <PackageReference Include="OpenTelemetry.Api" PrivateAssets="all" />
     <PackageReference Include="System.Security.Cryptography.Xml" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Extensions.Identity.Core" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
