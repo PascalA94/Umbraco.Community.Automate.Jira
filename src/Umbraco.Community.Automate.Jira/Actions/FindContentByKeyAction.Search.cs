@@ -90,7 +90,7 @@ public sealed partial class FindContentByKeyAction
                 filters: filters,
                 culture: culture,
                 // Members-only pages are candidates too, as in the 17/18 InternalIndex, so a protected duplicate still
-                // stops the run. 19.0.0-rc1's draft index returns them either way (ProtectedHolder_IsFound); this keeps
+                // stops the run. 19.0.0 draft index returns them either way (ProtectedHolder_IsFound); this keeps
                 // that true if the provider starts filtering. The match is still checked by the authoriser.
                 accessContext: AccessContext.BypassProtection(),
                 skip: skip,
